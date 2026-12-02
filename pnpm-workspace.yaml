@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - '@postyard-mail/sdk@0.1.0'

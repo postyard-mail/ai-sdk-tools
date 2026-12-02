@@ -1,0 +1,55 @@
+{
+  "name": "@postyard-mail/ai-sdk",
+  "version": "0.1.0",
+  "description": "Postyard email tools for the AI SDK: read mail and write drafts a person reviews",
+  "keywords": ["ai", "ai-sdk", "tools", "postyard", "email", "inbox", "drafts"],
+  "homepage": "https://postyard.dev",
+  "bugs": "https://github.com/postyard-mail/ai-sdk-tools/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/postyard-mail/ai-sdk-tools.git"
+  },
+  "license": "MIT",
+  "author": "Postyard",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc",
+    "prepack": "pnpm build",
+    "prepublishOnly": "node -e \"for (const f of process.argv.slice(1)) if (/<[A-Z_]+>/.test(fs.readFileSync(f, 'utf8'))) { console.error(f + ' still has a placeholder in angle brackets'); process.exit(1) }\" package.json README.md",
+    "test": "pnpm build && node --test test/*.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@postyard-mail/sdk": "~0.1.0"
+  },
+  "peerDependencies": {
+    "ai": "^7.0.0",
+    "zod": "^3.25.76 || ^4.1.8"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "ai": "7.0.173",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  }
+}
